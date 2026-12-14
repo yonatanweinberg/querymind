@@ -18,6 +18,8 @@ INCLUDE_FILES = [
     ".gitignore",
     "LICENSE",
     "README.md",
+    "requirements.txt",
+    "runtime.txt",
 ]
 
 INCLUDE_EXTENSIONS = {".py", ".yaml", ".yml", ".toml", ".md", ".txt", ".cfg"}
