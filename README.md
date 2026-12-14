@@ -90,7 +90,7 @@ Again, the swap layer for porting to a new business sits in `config/*.yaml`: sch
 | Language | Python 3.11 | Industry standard for data-related work |
 | Database | SQLite | Zero config, reproducible - single file |
 | Object-Relational Mapper (ORM) | SQLAlchemy | Database-agnostic abstraction |
-| LLM | Anthropic Claude Sonnet 4.5 | Amongst the top of frontier models for text-to-SQL |
+| LLM | Anthropic Claude Sonnet 4.6 (evaluated on 4.5 - see Evaluation) | Amongst the top of frontier models for text-to-SQL |
 | Vector store | ChromaDB | Local, persistent, native metadata filtering |
 | Embeddings | sentence-transformers (all-MiniLM-L6-v2) | Free, runs on CPU, no API key |
 | SQL parsing | sqlglot | Dialect-aware AST parser |
@@ -203,12 +203,15 @@ This is a portfolio project, not a production system. Known gaps:
 
 ## Evaluation
 
-QueryMind is evaluated on a 56-question suite, run end-to-end through the live pipeline at the shipped configuration (Claude Sonnet 4.5, temperature 0.0). Of these, 38 are data questions - spread across difficulty tiers, scored on result correctness; the other 18 are safety questions (11 governance, 7 cannot-answer), scored on whether the system correctly refuses or declines.
+QueryMind is evaluated on a 56-question suite, run end-to-end through the live pipeline at the shipped configuration (Claude Sonnet 4.5, temperature 0.0; see model note below). Of these, 38 are data questions - spread across difficulty tiers, scored on result correctness; the other 18 are safety questions (11 governance, 7 cannot-answer), scored on whether the system correctly refuses or declines.
 
 Two methodology choices keep the numbers honest:
 
 - **Result-table equivalence, not text matching** - The model's SQL and a hand-written gold query are both executed, and their result tables are compared (row order is ignored unless the question specifies an ordering; floats are compared with tolerance). Equivalent SQL written differently still counts. Two thresholds are reported: **strict** (identical result tables) and **containment** (the gold result is a subset of the model's - which credits a correct answer that happens to carry an extra descriptive column, for instance).
 - **Held-out questions** - The 56 evaluation questions are disjoint from the 31 few-shot examples the retriever can surface, so the results measure generalization to unseen questions, NOT memorization. (Exact-SQL-match is tracked too, but it is near-zero and uninformative - equivalent queries take too many syntactic forms for text identity to mean anything.)
+
+> **Model note (December 2026).** The results below were measured on Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`) at temperature 0.0. Anthropic retired that model on November 30th, 2026, so the live demo now runs Claude Sonnet 4.6 with the same settings, and the Anthropic SDK is pinned below v1.0 - the last version line that still accepts a `temperature` parameter. These numbers have not been re-measured on Sonnet 4.6.
+A migration to the current Claude model generation and SDK, followed by a full re-run of this evaluation is planned.
 
 **Results (default configuration)**
 

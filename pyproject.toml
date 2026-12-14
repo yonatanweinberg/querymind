@@ -15,7 +15,7 @@ dependencies = [
     "sqlalchemy>=2.0",
 
     # --- LLM Provider ---
-    "anthropic>=0.40",    
+    "anthropic>=0.40,<1.0",  # 1.0 removed the temperature parameter (see requirements.txt)
 
     # --- RAG / Embeddings ---
     "chromadb>=0.5",
@@ -33,6 +33,7 @@ dependencies = [
 
     # --- UI ---
     "streamlit>=1.35",
+    "pyarrow<26",  # 26+ requires NumPy 2; numpy is pinned <2 above
 
     # --- Configuration ---
     "python-dotenv>=1.0",

@@ -22,7 +22,10 @@ torch==2.8.0+cpu
 sqlalchemy>=2.0
 
 # LLM provider
-anthropic>=0.40
+# Capped below 1.0: SDK 1.0 removed the temperature parameter that
+# src/llm/provider.py passes. Lift the cap only as part of the planned
+# model migration (see the README's model note).
+anthropic>=0.40,<1.0
 
 # RAG / embeddings
 chromadb>=0.5
@@ -40,6 +43,9 @@ plotly>=5.0
 
 # UI
 streamlit>=1.35
+# pyarrow 26+ requires NumPy 2, but numpy is pinned <2 above. Without this
+# cap, st.dataframe() fails with "pyarrow requires NumPy 2.0 or newer".
+pyarrow<26
 
 # Configuration
 python-dotenv>=1.0

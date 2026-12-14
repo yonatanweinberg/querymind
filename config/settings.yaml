@@ -12,11 +12,12 @@
 # LLM Provider (Anthropic Claude)
 # ---------------------------------------------------------------------------
 llm:
-  model: claude-sonnet-4-5-20250929   # Updated from 20250514 on 2026-05-08
+  # model: claude-sonnet-4-5-20250929   # Updated from 20250514 on 2026-05-08
+  model: claude-sonnet-4-6   # Was claude-sonnet-4-5-20250929 (retired 2026-11-30)
   max_tokens: 1024
-  temperature: 0.0
+  temperature: 0.0   # Requires anthropic<1.0 - SDK 1.0 removed this parameter
 
-  # Pricing per million tokens. As of 2026-05-08; re-verify against
+  # Pricing per million tokens. As of 2026-12-14 (Sonnet 4.6); re-verify against
   # https://docs.claude.com/en/docs/about-claude/pricing if cost figures
   # in the UI start looking off (LLM rates change every few months).
   pricing:
