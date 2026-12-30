@@ -32,7 +32,7 @@ The version in this repo is configured for the Olist Brazilian e-commerce market
 
 ## Live Demo
 
-A (Streamlit Community Cloud) live deployment is available upon request. Reach me on [LinkedIn](https://www.linkedin.com/in/yonatan-weinberg-02500019) or by [email](mailto:yonatan055@gmail.com) and I will be happy to share the URL with you.
+A (Streamlit Community Cloud) live deployment is available upon request. Reach me on [LinkedIn](https://www.linkedin.com/in/yonatan-weinberg-025000195/) or by [email](mailto:yonatan055@gmail.com) and I will be happy to share the URL with you.
 
 
 ## Architecture
